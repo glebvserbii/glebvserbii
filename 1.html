@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путешествие Глеба Хрящикова: Саранск → Белград</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --serbia-red: #C6363C;
+            --serbia-blue: #0C4076;
+            --serbia-white: #FFFFFF;
+            --serbia-gold: #FFD700;
+            --bg-light: #F8F9FA;
+            --bg-dark: #0A192F;
+            --text-dark: #2D3748;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            background: linear-gradient(180deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Фон - комбинация фото и флага Сербии */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(12, 64, 118, 0.15), rgba(198, 54, 60, 0.15)),
+                url('i.webp') center/cover no-repeat fixed;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Полоски флага Сербии по краям */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, 
+                    var(--serbia-red) 0%, 
+                    var(--serbia-red) 5%,
+                    transparent 5%, 
+                    transparent 95%,
+                    var(--serbia-blue) 95%, 
+                    var(--serbia-blue) 100%);
+            opacity: 0.08;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .hero-header {
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                rgba(29, 53, 87, 0.95) 0%, 
+                rgba(69, 123, 157, 0.85) 100%),
+                url('i.webp') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Serbia.svg/800px-Flag_of_Serbia.svg.png');
+            background-size: contain;
+            background-position: center;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--serbia-white);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .price-display {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--serbia-red), var(--serbia-blue));
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 20px 0;
+            border: 3px solid var(--serbia-gold);
+            box-shadow: 0 10px 25px rgba(198, 54, 60, 0.3);
+            font-family: 'Courier New', monospace;
+        }
+
+        .airlines-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .airline-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Навигация */
+        .day-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 40px 0;
+            padding: 0 15px;
+            flex-wrap: wrap;
+        }
+
+        .day-nav-btn {
+            background: white;
+            color: var(--serbia-blue);
+            border: 2px solid #e2e8f0;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 170px;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .day-nav-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--serbia-red);
+            box-shadow: 0 8px 20px rgba(198, 54, 60, 0.15);
+        }
+
+        .day-nav-btn.active {
+            background: linear-gradient(135deg, var(--serbia-red), var(--serbia-blue));
+            color: white;
+            border-color: var(--serbia-gold);
+            box-shadow: 0 8px 20px rgba(198, 54, 60, 0.25);
+            transform: scale(1.05);
+        }
+
+        /* Карточки дней */
+        .day-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--serbia-red);
+        }
+
+        .day-number {
+            background: linear-gradient(135deg, var(--serbia-red), var(--serbia-blue));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-right: 20px;
+            border: 3px solid var(--serbia-gold);
+        }
+
+        .day-title {
+            font-size: 2.2rem;
+            color: var(--serbia-blue);
+            font-weight: 700;
+        }
+
+        /* Маршрут */
+        .flight-route {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .flight-route {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .flight-step {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc, #edf2f7);
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        .flight-step-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--serbia-red), var(--serbia-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            color: white;
+            border: 3px solid var(--serbia-gold);
+        }
+
+        .city-name {
+            font-size: 1.8rem;
+            color: var(--serbia-blue);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .airport-code {
+            display: inline-block;
+            background: var(--serbia-blue);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+
+        .flight-connector {
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+            color: var(--serbia-red);
+            font-size: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .flight-connector {
+                top: auto;
+                right: 50%;
+                bottom: -25px;
+                transform: translateX(50%) rotate(90deg);
+            }
+        }
+
+        /* Галерея */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(12, 64, 118, 0.9));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Раздел Team Spirit */
+        .team-spirit-section {
+            background: linear-gradient(135deg, 
+                rgba(12, 64, 118, 0.9), 
+                rgba(198, 54, 60, 0.9));
+            border-radius: 25px;
+            padding: 40px;
+            margin: 50px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-spirit-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Serbia.svg/800px-Flag_of_Serbia.svg.png');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .team-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--serbia-gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--serbia-gold);
+        }
+
+        .player-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--serbia-gold);
+            margin-bottom: 15px;
+        }
+
+        .player-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .player-role {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--serbia-gold);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid var(--serbia-gold);
+        }
+
+        /* Фото встречи */
+        .meeting-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .meeting-photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .meeting-photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Информационные блоки */
+        .info-box {
+            background: linear-gradient(135deg, #f0f9ff, #e6f7ff);
+            border-left: 5px solid var(--serbia-red);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 15px 15px 0;
+            position: relative;
+        }
+
+        .info-box::before {
+            content: '💡';
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            background: var(--serbia-red);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Итоги */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .summary-item:hover {
+            border-color: var(--serbia-red);
+            transform: translateY(-5px);
+        }
+
+        .summary-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--serbia-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-label {
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        /* Футер */
+        .footer {
+            background: linear-gradient(135deg, var(--serbia-blue), var(--serbia-red));
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--serbia-red), 
+                var(--serbia-gold), 
+                var(--serbia-blue));
+        }
+
+        .footer-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--serbia-gold);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-header {
+                min-height: 90vh;
+                padding: 20px;
+            }
+            
+            .hero-content {
+                padding: 25px;
+                margin: 20px;
+            }
+            
+            .day-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .day-nav-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .day-card {
+                padding: 25px 20px;
+            }
+            
+            .day-title {
+                font-size: 1.8rem;
+            }
+            
+            .team-spirit-section {
+                padding: 30px 20px;
+                margin: 30px -20px;
+                border-radius: 0;
+            }
+            
+            .team-title {
+                font-size: 2.2rem;
+            }
+            
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .meeting-photos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .price-display {
+                font-size: 1.5rem;
+                padding: 15px 25px;
+            }
+            
+            .day-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Утилиты */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+
+        .mt-30 {
+            margin-top: 30px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="hero-header">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <i class="fas fa-plane"></i>
+                    Глеб Хрящиков
+                </h1>
+                <p class="hero-subtitle">
+                    Путешествие из Саранска в Белград<br>
+                    5 дней, встреча с Team Spirit, незабываемые впечатления
+                </p>
+                    <span class="airline-tag">
+                        <i class="fas fa-flag"></i>
+                        Сербия
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Навигация по дням -->
+        <nav class="day-nav">
+            <button class="day-nav-btn active" onclick="showDay(1)">
+                <i class="fas fa-plane-departure"></i>
+                <span>День 1: Перелёт</span>
+            </button>
+            <button class="day-nav-btn" onclick="showDay(2)">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>День 2: Белград</span>
+            </button>
+            <button class="day-nav-btn" onclick="showDay(3)">
+                <i class="fas fa-gamepad"></i>
+                <span>День 3: Team Spirit</span>
+            </button>
+            <button class="day-nav-btn" onclick="showDay(4)">
+                <i class="fas fa-suitcase"></i>
+                <span>День 4: Подготовка</span>
+            </button>
+            <button class="day-nav-btn" onclick="showDay(5)">
+                <i class="fas fa-home"></i>
+                <span>День 5: Возвращение</span>
+            </button>
+        </nav>
+
+        <!-- День 1 -->
+        <article class="day-card" id="day1">
+            <div class="day-header">
+                <div class="day-number">1</div>
+                <h2 class="day-title">
+                    <i class="fas fa-plane-departure"></i>
+                    Перелёт Саранск → Белград
+                </h2>
+            </div>
+            
+            <div class="flight-route">
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="city-name">Саранск</h3>
+                    <div class="airport-code">SKX</div>
+                    <p>08:00 - Вылет</p>
+                    <p style="color: #666; font-size: 0.9rem;">Аэрофлот</p>
+                </div>
+                
+                <div class="flight-connector">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+                
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="city-name">Москва</h3>
+                    <div class="airport-code">SVO</div>
+                    <p>09:30 - Прилёт</p>
+                    <p style="color: #666; font-size: 0.9rem;">Пересадка</p>
+                </div>
+                
+                <div class="flight-connector">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+                
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="city-name">Анкара</h3>
+                    <div class="airport-code">ESB</div>
+                    <p>Пересадка 3ч</p>
+                    <p style="color: #666; font-size: 0.9rem;">Турецкий кофе</p>
+                </div>
+                
+                <div class="flight-connector">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+                
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane-arrival"></i>
+                    </div>
+                    <h3 class="city-name">Белград</h3>
+                    <div class="airport-code">BEG</div>
+                    <p>22:00 - Прилёт</p>
+                    <p style="color: #666; font-size: 0.9rem;">Azimuth</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3 style="color: var(--serbia-blue); margin-bottom: 15px;">
+                    <i class="fas fa-info-circle"></i> Детали перелёта
+                </h3>
+                <p><strong>Цена:</strong> 22 999 рублей (туда-обратно)</p>
+                <p><strong>Время в пути:</strong> 14 часов с учётом пересадки</p>
+                <p><strong>Особенности:</strong> Новый самолёт Azimuth, русскоговорящий экипаж</p>
+            </div>
+        </article>
+
+        <!-- День 2 -->
+        <article class="day-card hidden" id="day2">
+            <div class="day-header">
+                <div class="day-number">2</div>
+                <h2 class="day-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Знакомство с Белградом
+                </h2>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-item">
+                    <img src="photo_2025-12-11_16-43-10.jpg" alt="Я в Белграде">
+                    <div class="gallery-caption">
+                        <h3>Я в Белграде</h3>
+                        <p>Первый день в сербской столице</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="rhtgjcnm.png" alt="Фото Сербии">
+                    <div class="gallery-caption">
+                        <h3>Сербские красоты</h3>
+                        <p>Природа и архитектура</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3 style="color: var(--serbia-blue); margin-bottom: 15px;">
+                    <i class="fas fa-list-check"></i> Программа дня
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <h4 style="color: var(--serbia-red); margin-bottom: 8px;">Утро</h4>
+                        <p>Завтрак в отеле, прогулка по центру</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--serbia-blue); margin-bottom: 8px;">День</h4>
+                        <p>Улица Князя Михаила, сувениры, Крепость Калемегдан</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--serbia-gold); margin-bottom: 8px;">Вечер</h4>
+                        <p>Ужин в кафане, сплавови на Дунае, Храм Святой Саввы</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- День 3 -->
+        <article class="day-card hidden" id="day3">
+            <div class="team-spirit-section">
+                <div class="day-header" style="border-color: var(--serbia-gold);">
+                    <div class="day-number">3</div>
+                    <h2 class="team-title">
+                        <i class="fas fa-trophy"></i>
+                        Встреча с Team Spirit
+                    </h2>
+                </div>
+                
+                <div class="info-box" style="background: rgba(255,255,255,0.1); border-color: var(--serbia-gold);">
+                    <h3 style="color: var(--serbia-gold); margin-bottom: 15px;">
+                        <i class="fas fa-crown"></i> Легендарная встреча!
+                    </h3>
+                    <p>Самый крутой день поездки! Удалось встретиться с чемпионами The International — Team Spirit! 
+                    Ребята были в Белграде на сборах и согласились пообщаться.</p>
+                </div>
+                
+                <div class="player-grid">
+                    <div class="player-card">
+                        <img src="yatoro_photo.jpg" alt="yatoroGOD" class="player-avatar">
+                        <h3 class="player-name">yatoroGOD</h3>
+                        <span class="player-role">Carry</span>
+                        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+                            Двукратный чемпион TI, легенда Dota 2
+                        </p>
+                    </div>
+                    
+                    <div class="player-card">
+                        <img src="larl_photo.jpg" alt="Larl" class="player-avatar">
+                        <h3 class="player-name">Larl</h3>
+                        <span class="player-role">Midlaner</span>
+                        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+                            Талантливый мидер, мастер сложных героев
+                        </p>
+                    </div>
+                    
+                    <div class="player-card">
+                        <img src="collapse_photo.jpg" alt="Collapse" class="player-avatar">
+                        <h3 class="player-name">Collapse</h3>
+                        <span class="player-role">Offlaner</span>
+                        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+                            MVP TI10, король Марса и Магнуса
+                        </p>
+                    </div>
+                    
+                    <div class="player-card">
+                        <img src="miposhka_photo.jpg" alt="Miposhka" class="player-avatar">
+                        <h3 class="player-name">Miposhka</h3>
+                        <span class="player-role">Captain</span>
+                        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+                            Капитан, стратегический гений команды
+                        </p>
+                    </div>
+                </div>
+                
+                <h3 class="team-title" style="font-size: 2rem; margin-top: 50px;">
+                    <i class="fas fa-camera"></i> Фото с встречи
+                </h3>
+                
+                <div class="meeting-photos">
+                    <div class="meeting-photo-item">
+                        <img src="photo_2025-12-11_16-09-44.jpg" alt="Фото с yatoroGOD">
+                        <div class="gallery-caption">
+                            <h3>С yatoroGOD</h3>
+                            <p>Фото и автограф</p>
+                        </div>
+                    </div>
+                    
+                    <div class="meeting-photo-item">
+                        <img src="photo_2025-12-11_17-18-26.jpg" alt="Общение с командой">
+                        <div class="gallery-caption">
+                            <h3>Разговор о Dota 2</h3>
+                            <p>Советы от профи</p>
+                        </div>
+                    </div>
+                    
+                    <div class="meeting-photo-item">
+                        <img src="photo_2025-12-11_17-26-56.jpg" alt="Автограф сессия">
+                        <div class="gallery-caption">
+                            <h3>Автографы</h3>
+                            <p>На футболке Team Spirit</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-box" style="background: rgba(255,255,255,0.1); border-color: var(--serbia-gold); margin-top: 40px;">
+                    <h3 style="color: var(--serbia-gold); margin-bottom: 15px;">
+                        <i class="fas fa-star"></i> Что удалось сделать
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div>
+                            <p>✅ Сфотографироваться</p>
+                        </div>
+                        <div>
+                            <p>✅ Взять автографы</p>
+                        </div>
+                        <div>
+                            <p>✅ Поговорить о Dota 2</p>
+                        </div>
+                        <div>
+                            <p>✅ Узнать секреты</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- День 4 -->
+        <article class="day-card hidden" id="day4">
+            <div class="day-header">
+                <div class="day-number">4</div>
+                <h2 class="day-title">
+                    <i class="fas fa-suitcase"></i>
+                    Подготовка к отъезду
+                </h2>
+            </div>
+            
+            <div class="info-box">
+                <h3 style="color: var(--serbia-blue); margin-bottom: 15px;">
+                    <i class="fas fa-clipboard-list"></i> План дня
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <h4 style="color: var(--serbia-red); margin-bottom: 8px;">Утро</h4>
+                        <p>Завтрак с видом на Дунай</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--serbia-blue); margin-bottom: 8px;">День</h4>
+                        <p>Покупка сувениров: ракия, ajvar</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--serbia-gold); margin-bottom: 8px;">Вечер</h4>
+                        <p>Упаковка, проверка документов</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--serbia-red); margin-bottom: 8px;">Ночь</h4>
+                        <p>Прощальный ужин в кафане</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-item">
+                    <img src="a.webp" alt="Самолет Azimuth">
+                    <div class="gallery-caption">
+                        <h3>Самолёт Azimuth</h3>
+                        <p>Ждёт обратного рейса</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="46514_original.jpg" alt="Сербские сувениры">
+                    <div class="gallery-caption">
+                        <h3>Сербские сувениры</h3>
+                        <p>Ракия, ajvar, футболки</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- День 5 -->
+        <article class="day-card hidden" id="day5">
+            <div class="day-header">
+                <div class="day-number">5</div>
+                <h2 class="day-title">
+                    <i class="fas fa-home"></i>
+                    Возвращение домой
+                </h2>
+            </div>
+            
+            <div class="flight-route">
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="city-name">Белград</h3>
+                    <div class="airport-code">BEG</div>
+                    <p>10:00 - Вылет</p>
+                </div>
+                
+                <div class="flight-connector">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+                
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="city-name">Москва</h3>
+                    <div class="airport-code">VKO</div>
+                    <p>16:00 - Прилёт</p>
+                </div>
+                
+                <div class="flight-connector">
+                    <i class="fas fa-long-arrow-alt-right"></i>
+                </div>
+                
+                <div class="flight-step">
+                    <div class="flight-step-icon">
+                        <i class="fas fa-plane-arrival"></i>
+                    </div>
+                    <h3 class="city-name">Саранск</h3>
+                    <div class="airport-code">SKX</div>
+                    <p>21:30 - Домой</p>
+                </div>
+            </div>
+            
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-value">35 000 ₽</div>
+                    <div class="summary-label">Общая стоимость билета</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">5 дней</div>
+                    <div class="summary-label">Длительность</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">4 рейса</div>
+                    <div class="summary-label">Перелёты</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">Team Spirit</div>
+                    <div class="summary-label">Главное событие</div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3 style="color: var(--serbia-blue); margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Советы путешественникам
+                </h3>
+                <p><strong>Бронирование:</strong> Ищите билеты за 2-3 месяца до поездки</p>
+                <p><strong>Пересадки:</strong> Часто дешевле прямых рейсов на 40-50%</p>
+                <p><strong>Сербия:</strong> Очень гостеприимная страна, низкие цены</p>
+                <p><strong>Azimuth:</strong> Нормальная авиакомпания, новые самолёты</p>
+            </div>
+        </article>
+    </div>
+
+<!-- Футер -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <h2 class="footer-title">
+                Путешествие Глеба Хрящикова
+            </h2>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; text-align: center;">
+                Саранск → Белград • 5 дней • Встреча с Team Spirit
+            </p>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="opacity: 0.7; font-size: 0.9rem; color: rgba(255,255,255,0.8);">
+                    © 2025 Глеб Хрящиков • Путешествие из Саранска в Белград
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Переключение дней
+        function showDay(dayNumber) {
+            // Скрыть все дни
+            document.querySelectorAll('.day-card').forEach(card => {
+                card.classList.add('hidden');
+            });
+            
+            // Показать выбранный день
+            const selectedDay = document.getElementById('day' + dayNumber);
+            if (selectedDay) {
+                selectedDay.classList.remove('hidden');
+            }
+            
+            // Обновить активную кнопку
+            document.querySelectorAll('.day-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeButton = document.querySelector(`.day-nav-btn:nth-child(${dayNumber})`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+            
+            // Плавная прокрутка к карточке
+            setTimeout(() => {
+                selectedDay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Замена placeholder изображений на реальные
+        document.addEventListener('DOMContentLoaded', function() {
+            const playerImages = [
+                { selector: 'img[alt="yatoroGOD"]', fallback: 'yatoro_photo.jpg' },
+                { selector: 'img[alt="Larl"]', fallback: 'larl_photo.jpg' },
+                { selector: 'img[alt="Collapse"]', fallback: 'collapse_photo.jpg' },
+                { selector: 'img[alt="Miposhka"]', fallback: 'miposhka_photo.jpg' }
+            ];
+            
+            playerImages.forEach(player => {
+                const img = document.querySelector(player.selector);
+                if (img && img.src.includes('placeholder')) {
+                    // Замените на свои реальные фото
+                    // img.src = player.fallback;
+                }
+            });
+            
+            // Инициализация - показываем первый день
+            showDay(1);
+            
+            // Адаптация маршрута для мобильных
+            function adaptRoute() {
+                const route = document.querySelector('.flight-route');
+                const connectors = document.querySelectorAll('.flight-connector');
+                
+                if (window.innerWidth <= 768) {
+                    route.style.gridTemplateColumns = '1fr';
+                    connectors.forEach(connector => {
+                        connector.style.right = '50%';
+                        connector.style.bottom = '-25px';
+                        connector.style.transform = 'translateX(50%) rotate(90deg)';
+                    });
+                } else {
+                    route.style.gridTemplateColumns = 'repeat(4, 1fr)';
+                    connectors.forEach(connector => {
+                        connector.style.right = '-10px';
+                        connector.style.bottom = 'auto';
+                        connector.style.transform = 'translateY(-50%)';
+                    });
+                }
+            }
+            
+            // Выполнить при загрузке и изменении размера
+            adaptRoute();
+            window.addEventListener('resize', adaptRoute);
+        });
+    </script>
+</body>
+</html>
